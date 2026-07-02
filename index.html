@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Albom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="book-container">
+                                <div id="time-counter" style="position: fixed; top: 10px; left: 15px; background: rgba(0, 0, 0, 0.50); color: #fff; padding: 10px 15px; font-family: monospace; border-radius: 6px; z-index: 9999; font-size: 14px; border: 1px solid rgba(255,255,255,0.2); pointer-events: none;">
+    Мы знаем друг-друга: <span id="seconds-display" style="color: #ff4545; font-weight: bold;">0</span> сек.
+</div>
+        <div class="book" id="book">
+            
+            <!-- Лист 1 (Обложка + Левая часть 1-го разворота) -->
+            <div class="paper" id="p1">
+                <div class="front">
+                    <!-- Обычная картинка для обложки -->
+                    <img src="img/stela (1).jpg" alt="Обложка">
+                </div>
+                <div class="back">
+                    <!-- Левая половина разворота -->
+                    <div class="spread left" style="background-image: url('img/2.gif');"></div>
+                </div>
+            </div>
+
+            <!-- Лист 3 (Правая часть 1-го разворота + Левая часть 2-го разворота) -->
+            <div class="paper" id="p4">
+                <div class="front">
+                    <!-- Правая половина первого разворота -->
+                    <div class="spread right" style="background-image: url('img/2.gif');"></div>
+                </div>
+                <div class="back">
+                    <!-- Левая половина второго разворота -->
+                    <div class="spread left" style="background-image: url('img/3.gif');"></div>
+                </div>
+            </div>
+
+                        <div class="paper" id="p2">
+                <div class="front">
+                    <!-- Правая половина первого разворота -->
+                    <div class="spread right" style="background-image: url('img/3.gif');"></div>
+                </div>
+
+                <div class="back">
+                    <!-- Левая половина второго разворота -->
+                    <div class="spread left" style="background-image: url('img/4.jpg');"></div>
+                </div>
+            </div>
+
+            <div class="paper" id="p2">
+                <div class="front">
+                    <!-- Правая половина первого разворота -->
+                    <div class="spread right" style="background-image: url('img/4.jpg');"></div>
+                </div>
+
+                <div class="back">
+                    <!-- Левая половина второго разворота -->
+                    <div class="spread left" style="background-image: url('img/5.gif');"></div>
+                </div>
+            </div>
+
+                        <div class="paper" id="p2">
+                <div class="front">
+                    <!-- Правая половина первого разворота -->
+                    <div class="spread right" style="background-image: url('img/5.gif');"></div>
+                </div>
+
+                <div class="back">
+                    <!-- Левая половина второго разворота -->
+                    <div class="spread left" style="background-image: url('img/6.gif');"></div>
+                </div>
+            </div>
+
+            <!-- Лист 3 (Правая часть 2-го разворота + Задняя обложка) -->
+            <div class="paper" id="p3">
+
+                <div class="front">
+                    <!-- Правая половина второго разворота -->
+                    <div class="spread right" style="background-image: url('img/6.gif');"></div>
+                </div>
+                <div class="back">
+                    <!-- Обычная картинка для задней обложки -->
+                    <img src="img/fin.jpg" alt="Задняя обложка">
+                </div>
+            </div>
+
+            <!-- Чтобы добавить больше страниц, копируй блок <div class="paper">...</div> по аналогии -->
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

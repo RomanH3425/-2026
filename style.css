@@ -1,0 +1,132 @@
+:root {
+    /* Ограничиваем одну страницу до 44vw, чтобы весь разворот (2 страницы) занимал максимум 88vw и влезал по ширине */
+    --book-w: min(44vw, calc(80vh * 2 / 3));
+    /* Высота железно сохраняет пропорцию 2:3 */
+    --book-h: calc(var(--book-w) * 3 / 2);
+}
+
+/* @media запрос для ПК больше не нужен, размеры всегда адаптивны! */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: radial-gradient(circle, #630d16 0%, #2a0202 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    font-family: sans-serif;
+    /* Блокируем стандартный зум браузера на телефонах */
+    touch-action: none; 
+}
+
+.book-container {
+    perspective: 1500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    /* Добавляем плавность для возврата зума, если понадобится */
+    transition: transform 0.1s ease-out; 
+}
+
+.book {
+    width: var(--book-w);
+    height: var(--book-h);
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+/* ... Остальной твой CSS (начиная с .paper) оставляем без изменений ... */
+/* Пример для любых надписей внутри страниц альбома */
+.front, .back {
+    /* Задаем базовый размер шрифта для всей страницы (например, 5% от ширины страницы) */
+    font-size: calc(var(--book-w) * 0.05); 
+    color: #fff;
+}
+
+/* Если внутри страниц есть заголовки или абзацы, делай их размеры относительными: */
+.front h1, .back h1 {
+    font-size: 1.5em; /* Будет в 1.5 раза больше базового */
+    margin-bottom: 0.5em;
+}
+
+.front p, .back p {
+    font-size: 0.9em; /* Будет чуть меньше базового */
+}
+
+.paper {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    perspective: 1500px;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    /* transition добавляется и убирается через JS для плавного перетягивания */
+    transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+    cursor: grab; /* Курсор в виде "руки" на ПК */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    
+    /* ВАЖНО: Отключаем свайпы браузера и выделение текста */
+    touch-action: none;
+    user-select: none;
+}
+
+/* Когда мы держим страницу, курсор меняется на сжатую руку */
+.paper:active {
+    cursor: grabbing;
+}
+
+.front, .back {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    backface-visibility: hidden;
+    background-color: #222;
+    overflow: hidden;
+}
+
+.front {
+    z-index: 1;
+}
+
+.back {
+    transform: rotateY(180deg);
+}
+
+/* ВАЖНО: Запрещаем браузеру тянуть саму картинку как файл */
+img, .spread {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+.spread {
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+}
+.spread.left { background-position: left center; }
+.spread.right { background-position: right center; }
+
+#p1 { z-index: 3; }
+#p2 { z-index: 2; }
+#p4 { z-index: 2; }
+#p3 { z-index: 1; }
+
+.paper.flipped {
+    transform: rotateY(-180deg);
+}
+
